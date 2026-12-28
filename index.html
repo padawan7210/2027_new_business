@@ -31,7 +31,7 @@ textarea{width:100%;min-height:130px;margin-top:18px;padding:14px;resize:vertica
 legend:focus,h1:focus{outline:0}
 .err:empty{display:none}.err{color:#b3201a}
 #join{display:grid;gap:14px;position:relative}#join label{font-weight:600}
-#join input:not(#website),#link,textarea{border:1px solid #6b6b70;border-radius:var(--r);min-height:50px;padding:10px 14px;background:#fff;color:#15151a;width:100%}
+#join input,#link,textarea{border:1px solid #6b6b70;border-radius:var(--r);min-height:50px;padding:10px 14px;background:#fff;color:#15151a;width:100%}
 .go{background:var(--ac);color:#fff;border:0;border-radius:var(--r);min-height:52px;font-weight:600;padding:0 26px}.go:hover{filter:brightness(1.25)}
 #ask{display:grid;gap:18px}#count{font-weight:600}
 .opts label{border:1px solid #8a8a90;border-radius:var(--r)}.opts label:has(:checked){border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);background:var(--tint)}
@@ -61,7 +61,6 @@ legend{font-size:clamp(26px,3.5vw,36px)}#thanks h1{font-size:clamp(36px,5vw,54px
 <div class="reg"><div class="wrap"><form id="join">
 <div class="field"><label for="name">First name</label><input id="name" name="name" autocomplete="given-name" maxlength="60" required></div>
 <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
-<input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <button class="go">Register your interest</button>
 <p class="err" id="join-error" role="alert"></p>
 <p class="note">Five short questions follow. Only Ruth sees your answers, and Ruth will delete them if you ask.</p>
@@ -97,7 +96,7 @@ const QUESTIONS = [
   async function save(stage) {
     if (!SAVE_URL) return;
     state.id ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    const body = new URLSearchParams({ id: state.id, stage, name: state.name, email: state.email, website: $("website").value });
+    const body = new URLSearchParams({ id: state.id, stage, name: state.name, email: state.email });
     for (const q of QUESTIONS) {
       body.set(q.id, [].concat(state.answers[q.id] || "").join("; "));
       if (q.link) body.set(q.id + "_link", state.answers[q.id + "_link"] || "");
@@ -167,10 +166,11 @@ const QUESTIONS = [
     e.preventDefault();
     const button = e.submitter || $("join").querySelector("button");
     state.name = $("name").value.trim(); state.email = $("email").value.trim(); state.step = 0; state.done = false;
-    button.disabled = true;
+    const label = button.textContent;
+    button.disabled = true; button.textContent = "Saving…";
     try { await save("email"); remember(); document.body.dispatchEvent(new Event("joined")); go("questions"); }
     catch { $("join-error").textContent = "That did not save. Please check your connection and try again."; }
-    button.disabled = false;
+    button.disabled = false; button.textContent = label;
   });
 
   $("ask").addEventListener("submit", async e => {
@@ -183,9 +183,9 @@ const QUESTIONS = [
       state.answers[q.id + "_link"] = link;
     }
     if (state.step < QUESTIONS.length - 1) { state.step++; remember(); show(true); return; }
-    $("next").disabled = true;
+    $("next").disabled = true; $("next").textContent = "Sending…";
     try { await save("answers"); state.done = true; remember(); go("thanks"); }
-    catch { $("error").textContent = "That did not send. Your answers are still here, so please try again."; }
+    catch { $("error").textContent = "That did not send. Your answers are still here, so please try again."; $("next").textContent = "Submit my answers"; }
     $("next").disabled = false;
   });
 
