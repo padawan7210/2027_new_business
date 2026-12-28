@@ -16,7 +16,7 @@ fieldset{border:0;margin:0;padding:0}
 legend{padding:0}
 .field{display:grid;gap:6px;text-align:left}
 .err{min-height:1.5em;font-weight:600}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:18px}
+.opts{display:grid;gap:10px;margin-top:18px}@media(min-width:560px){.opts{grid-template-columns:1fr 1fr}}
 .opts label{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 16px;cursor:pointer}
 .opts input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ac)}
 .hint{margin-top:6px}
@@ -76,9 +76,9 @@ const SAVE_URL = "https://script.google.com/macros/s/AKfycbxshJheITvN-fYcfu3eOGj
 // The five questions. Edit the words here and the page updates itself.
 const QUESTIONS = [
   { id: "interests", title: "Which kinds of business excite you?", hint: "Choose up to three.", type: "checkbox", max: 3,
-    options: ["Online products or courses", "Local services", "Food, events or experiences", "Health and wellbeing", "Tools that use AI", "Buying an existing business", "Open to other ideas"] },
+    options: ["Online products or courses", "Local services", "Food, events or experiences", "Health and wellbeing", "Tools that use AI", "Buying an existing business", "Education and training", "Open to other ideas"] },
   { id: "role", title: "Which part would you happily take charge of?", hint: "Choose the area where you would add the most.", type: "radio",
-    options: ["Selling and talking to people", "Making the product or service", "Marketing and content", "Money and organization", "Tech and tools"] },
+    options: ["Selling and talking to people", "Making the product or service", "Marketing and content", "Commercialization", "Lead generation", "Tech and tools"] },
   { id: "hours", title: "How many hours a week could you give this?", hint: "Please be realistic. Part-time is fine to begin with.", type: "radio",
     options: ["Under 5 hours", "5 to 10 hours", "10 to 20 hours", "More than 20 hours"] },
   { id: "ai", title: "What have you made or tried with AI lately?", hint: "Tell me what you used, what worked and what did not. Small experiments count.", type: "text",
