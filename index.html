@@ -79,7 +79,7 @@ const SAVE_URL = "https://script.google.com/macros/s/AKfycbxshJheITvN-fYcfu3eOGj
 // The version of privacy.html that people agree to. Change it whenever the policy changes.
 const POLICY_VERSION = "December 28, 2026 (version 2)";
 
-// Labels you can add to a link you share, such as https://2027new-venture.com/?from=linkedin
+// Labels you can add to a link you share, such as https://2027new-venture.com/?linkedin (the older form, ?from=linkedin, works too)
 // The label goes at the front of the ID in the sheet. Use lowercase letters only. Any other link counts as "direct".
 // YouTube labels are "yt" plus any one letter, such as ytk or yts, so you can start a new one without changing this page.
 const LINK_LABELS = ["linkedin", "friend", "reddit", "indiehackers", "yc", "event"];
@@ -101,9 +101,11 @@ const QUESTIONS = [
 {
   const $ = id => document.getElementById(id);
   const KEY = "partner-form";
-  const label = (new URLSearchParams(location.search).get("from") || "").toLowerCase();
-  const from = LINK_LABELS.includes(label) || /^yt[a-z]$/.test(label) ? label : "direct";
-  if (from !== "direct") document.querySelector(".agree a").href += "?from=" + from;
+  const isLabel = word => LINK_LABELS.includes(word) || /^yt[a-z]$/.test(word);
+  const query = new URLSearchParams(location.search);
+  // Looks at every word after the "?", because some sites add their own text to the end of a link.
+  const from = [query.get("from") || "", ...query.keys()].map(word => word.toLowerCase().replace(/[^a-z]+$/, "")).find(isLabel) || "direct";
+  if (from !== "direct") document.querySelector(".agree a").href += "?" + from;
   let state = { step: 0, name: "", email: "", answers: {}, done: false, agreed: "" };
   try { state = { ...state, ...JSON.parse(sessionStorage.getItem(KEY)) }; } catch {}
   const remember = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
