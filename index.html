@@ -76,7 +76,11 @@ legend{font-size:clamp(26px,3.5vw,36px)}#thanks h1{font-size:clamp(36px,5vw,54px
 const SAVE_URL = "https://script.google.com/macros/s/AKfycbxshJheITvN-fYcfu3eOGjKum0hlBwHRNOWE2TaxjO3FF4mfVCCSpjlVrM49uv1ncdu/exec";
 
 // The version of privacy.html that people agree to. Change it whenever the policy changes.
-const POLICY_VERSION = "December 28, 2026";
+const POLICY_VERSION = "December 28, 2026 (version 2)";
+
+// Labels you can add to a link you share, such as https://2027new-venture.com/?from=linkedin
+// The label goes at the front of the ID in the sheet. Use lowercase letters only. Any other link counts as "direct".
+const LINK_LABELS = ["linkedin", "friend", "reddit", "indiehackers", "yc", "event"];
 
 // The five questions. Edit the words here and the page updates itself.
 const QUESTIONS = [
@@ -95,6 +99,9 @@ const QUESTIONS = [
 {
   const $ = id => document.getElementById(id);
   const KEY = "partner-form";
+  const label = (new URLSearchParams(location.search).get("from") || "").toLowerCase();
+  const from = LINK_LABELS.includes(label) ? label : "direct";
+  if (from !== "direct") document.querySelector(".agree a").href += "?from=" + from;
   let state = { step: 0, name: "", email: "", answers: {}, done: false, agreed: "" };
   try { state = { ...state, ...JSON.parse(sessionStorage.getItem(KEY)) }; } catch {}
   const remember = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
@@ -103,7 +110,7 @@ const QUESTIONS = [
   async function save(stage) {
     if (state.agreed !== POLICY_VERSION) throw new Error("no consent"); // Nothing is sent until the box is checked.
     if (!SAVE_URL) return;
-    if (!state.id) state.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    if (!state.id) state.id = from + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     const body = new URLSearchParams({ id: state.id, stage, name: state.name, email: state.email, agreed: state.agreed ? "Yes" : "", policy_version: state.agreed });
     for (const q of QUESTIONS) {
       body.set(q.id, [].concat(state.answers[q.id] || "").join("; "));

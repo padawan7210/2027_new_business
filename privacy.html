@@ -30,7 +30,7 @@ mark { background: #fff3a3; color: inherit; outline: 1px dashed; padding: 0 5px;
 <header><div class="wrap">
   <a href="index.html">Back to the main page</a>
   <h1>Privacy policy</h1>
-  <p>Effective and last updated December 28, 2026</p>
+  <p>Effective and last updated December 28, 2026 (version 2)</p>
 </div></header>
 <main class="wrap">
   <div class="short"><p><strong>In short:</strong> I use your details to contact you about becoming my business partner and to decide who to meet. I don’t sell them or use them for advertising, and I’ll delete them whenever you ask.</p></div>
@@ -42,13 +42,13 @@ mark { background: #fff3a3; color: inherit; outline: 1px dashed; padding: 0 5px;
   <ul>
     <li><strong>When you register:</strong> your first name, your email address, and a record that you agreed to this policy, with the time and the version you agreed to.</li>
     <li><strong>When you submit your answers:</strong> your answers to the five questions, and a link to your work if you choose to add one.</li>
-    <li><strong>Each time something is saved:</strong> the time and a random reference number, which keeps your details together.</li>
+    <li><strong>Each time something is saved:</strong> the time and a reference number, which keeps your details together. The number is random, except that it begins with a label for the link you used to get here, such as “linkedin”.</li>
   </ul>
   <p>If you stop before you submit, your answers are not sent to me, but I will still have your name and email address.</p>
   <p>Please don’t include sensitive details, such as health, financial or government ID information. I don’t need them.</p>
 
   <h2>How I use your details</h2>
-  <p>I use them to contact you, to arrange a conversation and to choose a business partner. I do this because you agreed to it when you checked the box.</p>
+  <p>I use them to contact you, to arrange a conversation and to choose a business partner. I use the link label to learn which places help people find this website. I do this because you agreed to it when you checked the box.</p>
   <p>I may use AI tools to help me review and compare answers. I still read every answer myself, and I decide who to meet.</p>
   <p>Registering doesn’t sign you up for anything else. If I start a newsletter or a community, joining will be a separate choice.</p>
   <p>I plan to share the story of building the business. I won’t publish your name, your answers or anything else that identifies you unless you agree first.</p>
@@ -64,8 +64,8 @@ mark { background: #fff3a3; color: inherit; outline: 1px dashed; padding: 0 5px;
   <p>These companies may store information in the United States and other countries. I would share your details with anyone else only if you agreed or the law required it.</p>
 
   <h2>Cookies and tracking</h2>
-  <p>I don’t use cookies, advertising or visitor tracking on this website. While you fill in the form, your own browser remembers your answers so that you don’t lose them. It normally clears them when you close the tab.</p>
-  <p>Because I don’t track visitors, the website works the same way if your browser sends a “Do Not Track” signal.</p>
+  <p>I don’t use cookies, advertising or tools that follow you around the internet. Some links I share end in a label, such as “linkedin”, and it is sent to me only if you register. While you fill in the form, your own browser remembers your answers so that you don’t lose them. It normally clears them when you close the tab.</p>
+  <p>Because I don’t follow visitors across other websites, this website works the same way if your browser sends a “Do Not Track” signal.</p>
 
   <h2>How long I keep your details</h2>
   <p>I’ll delete your details by July 31, 2027, unless we’re still talking about working together. If we are, I’ll delete them when those conversations end, or keep only what we need if we become partners.</p>
@@ -89,5 +89,9 @@ mark { background: #fff3a3; color: inherit; outline: 1px dashed; padding: 0 5px;
   <h2>Changes to this policy</h2>
   <p>If I change this policy, I’ll update the date at the top. If I want to use details I already have in a new way, I’ll email you and ask first.</p>
 </main>
+<script>
+// Keeps the link label when someone goes back to the main page.
+document.querySelector("header a").href += location.search;
+</script>
 </body>
 </html>
