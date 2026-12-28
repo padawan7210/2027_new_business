@@ -80,6 +80,7 @@ const POLICY_VERSION = "December 28, 2026 (version 2)";
 
 // Labels you can add to a link you share, such as https://2027new-venture.com/?from=linkedin
 // The label goes at the front of the ID in the sheet. Use lowercase letters only. Any other link counts as "direct".
+// YouTube labels are "yt" plus any one letter, such as ytk or yts, so you can start a new one without changing this page.
 const LINK_LABELS = ["linkedin", "friend", "reddit", "indiehackers", "yc", "event"];
 
 // The five questions. Edit the words here and the page updates itself.
@@ -100,7 +101,7 @@ const QUESTIONS = [
   const $ = id => document.getElementById(id);
   const KEY = "partner-form";
   const label = (new URLSearchParams(location.search).get("from") || "").toLowerCase();
-  const from = LINK_LABELS.includes(label) ? label : "direct";
+  const from = LINK_LABELS.includes(label) || /^yt[a-z]$/.test(label) ? label : "direct";
   if (from !== "direct") document.querySelector(".agree a").href += "?from=" + from;
   let state = { step: 0, name: "", email: "", answers: {}, done: false, agreed: "" };
   try { state = { ...state, ...JSON.parse(sessionStorage.getItem(KEY)) }; } catch {}
